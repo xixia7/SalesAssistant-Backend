@@ -1,0 +1,12 @@
+# FastAPI 与 ASGI 服务器
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# 配置管理（从 .env 读取）
+pydantic-settings==2.6.1
+
+# OpenAI 官方 SDK（兼容自定义 base_url）
+openai==1.57.4
+
+# HTTP 客户端（异步健康检查等可选用，此处保留便于扩展）
+httpx==0.28.1
