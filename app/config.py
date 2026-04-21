@@ -14,18 +14,18 @@ from typing import List, Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# SalesAssistant-Backend/.env（与 app/ 同级）
+# SalesAssistant-Backend/.env（与 app/ 同级）；Docker / 云托管可无此文件，仅依赖环境变量
 _ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+_SETTINGS_KWARGS = {"extra": "ignore"}
+if _ENV_PATH.is_file():
+    _SETTINGS_KWARGS["env_file"] = str(_ENV_PATH)
+    _SETTINGS_KWARGS["env_file_encoding"] = "utf-8"
 
 
 class Settings(BaseSettings):
     """全局配置，字段与 .env 中的变量名对应（大写）。"""
 
-    model_config = SettingsConfigDict(
-        env_file=str(_ENV_PATH),
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
+    model_config = SettingsConfigDict(**_SETTINGS_KWARGS)
 
     # OpenAI SDK 兼容：硅基流动填 OPENAI_BASE_URL=https://api.siliconflow.cn/v1
     openai_api_key: str
